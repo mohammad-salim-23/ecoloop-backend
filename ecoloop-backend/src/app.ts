@@ -1,13 +1,16 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import router from './app/routes/index.js';
+import globalErrorHandler from './app/middleware/globalErrorHandler.js';
+import notFound from './app/middleware/notFound.js';
 
-// এনভায়রনমেন্ট ভ্যারিয়েবল লোড করা
+// environment variable load
 dotenv.config();
 
 const app: Application = express();
 
-// --- মিডলওয়্যার সেটআপ ---
+// --- middleware setup ---
 
 // body parser middleware-> to parse json and urlencoded data
 app.use(express.json());
@@ -26,22 +29,16 @@ app.get('/', (req: Request, res: Response) => {
   });
 });
 
-/**
- * আপনার স্ক্রিনশট অনুযায়ী রাউট কানেকশন হবে এমন:
- * import rootRoutes from './routes/index.js';
- * app.use('/api/v1', rootRoutes);
- */
 
-// --- ৪ব্যর্থ রাউট হ্যান্ডলার (Not Found Route) ---
+app.use('/api/v1',router);
+// --- (Not Found Route) ---
 app.all('/:path', (req: Request, res: Response) => {
   res.status(404).json({
     success: false,
     message: `Can't find ${req.originalUrl} on this server!`
   });
 });
-/**
- * গ্লোবাল এরর হ্যান্ডলিং মিডলওয়্যার (আপনার স্ক্রিনশটের error.middleware.ts অনুযায়ী)
- * app.use(globalErrorHandler);
- */
 
+app.use(globalErrorHandler);
+app.use(notFound)
 export default app;
