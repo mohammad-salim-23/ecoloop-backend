@@ -18,7 +18,7 @@ const userSchema = new Schema<TUser, IUserModel>(
     password: {
       type: String,
       required: [true, 'পাসওয়ার্ড প্রয়োজন'],
-      select: 0, // default password field will not be selected in queries
+    //   select: 0, // default password field will not be selected in queries
     },
     role: {
       type: String,
@@ -52,7 +52,7 @@ const userSchema = new Schema<TUser, IUserModel>(
 //   return await this.findOne({ email });
 // };
 userSchema.statics.isUserExistsByEmail = async function(email:string) {
-    return await User.findOne({email: email});
+    return await this.findOne({email: email}).select('+password');
 }
 
 // static mehod: matched the password

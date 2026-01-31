@@ -7,6 +7,8 @@ const validateRequest = (schema: ZodObject)=>{
             body: req.body,
             cookies: req.cookies
         })
+        //next middleware call nahole eikane atka pore jabe
+        next()
     })
 }
 export default validateRequest;

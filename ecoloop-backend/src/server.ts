@@ -1,7 +1,8 @@
 
 import dotenv from 'dotenv';
-import connectDB from './config/db.js';
+
 import app from './app.js';
+import connectDB from './app/config/db.js';
 
 dotenv.config();
 

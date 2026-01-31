@@ -4,11 +4,11 @@ import mongoose from 'mongoose';
 
 dotenv.config();
 
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/ecoloop';
+const DATABASE_URL = process.env.DATABASE_URL || 'mongodb://localhost:27017/ecoloop';
 
 const connectDB = async (): Promise<void> => {
   try {
-    await mongoose.connect(MONGO_URI);
+    await mongoose.connect(DATABASE_URL);
     console.log('MongoDB Connected successfully!');
   } catch (error) {
     console.error('❌ MongoDB connection error:', error);
